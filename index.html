@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ArcLand — Uganda Digital Land Registry</title>
+<link rel="stylesheet" href="style.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Arc<span>Land</span></div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#solution">Solution</a>
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="app.html" class="nav-cta">Launch App →</a>
+    <button class="nav-burger" id="burger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#problem" onclick="toggleMenu()">Problem</a>
+    <a href="#solution" onclick="toggleMenu()">Solution</a>
+    <a href="#features" onclick="toggleMenu()">Features</a>
+    <a href="#demo" onclick="toggleMenu()">Demo</a>
+    <a href="app.html">Launch App →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">🇺🇬 Ministry of ICT — Innovators Showcase 2026</div>
+    <h1>Uganda's Land<br/><span class="grad">Deserves Protection.</span></h1>
+    <p class="hero-sub">ArcLand is a digital land registry and transaction platform that connects village LC officers to the national government — protecting every Ugandan's land rights from fraud, forced transfers, and invisibility.</p>
+    <div class="hero-btns">
+      <a href="app.html" class="btn-hero-primary">Try the Prototype →</a>
+      <a href="#problem" class="btn-hero-outline">See the Problem</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hnum">80%</span><span class="hlbl">of Uganda's land is unregistered</span></div>
+      <div class="hstat"><span class="hnum">561+</span><span class="hlbl">land fraud cases per year (UPF)</span></div>
+      <div class="hstat"><span class="hnum">0</span><span class="hlbl">digital protection for rural owners</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2>Land fraud is destroying<br/>Ugandan families.</h2>
+    <div class="story-block">
+      <div class="story-quote">"</div>
+      <p>My grandfather — an illiterate farmer — was tricked into signing documents he didn't understand. Someone used his signature to transfer our family land without his knowledge. By the time we discovered it, the land was already gone. This happens every week, in every district across Uganda.</p>
+      <div class="story-attr">— The founder's story. The reason ArcLand exists.</div>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="prob-icon">📜</div>
+        <h4>No Digital Protection</h4>
+        <p>Paper titles can be forged or duplicated. There is no way for a rural buyer to verify a title without travelling to a zonal registry office.</p>
+      </div>
+      <div class="problem-card">
+        <div class="prob-icon">🗺️</div>
+        <h4>80% of Land is Invisible</h4>
+        <p>Customary tenure covers most of Uganda's land. It has no digital record — meaning it is untaxed, unprotected, and invisible to government planning.</p>
+      </div>
+      <div class="problem-card">
+        <div class="prob-icon">👩</div>
+        <h4>Vulnerable Groups Left Behind</h4>
+        <p>Widows are routinely evicted. Orphans lose inherited land. Women are excluded. The law protects them on paper — but no system enforces it at the transaction level.</p>
+      </div>
+      <div class="problem-card">
+        <div class="prob-icon">💸</div>
+        <h4>Government Loses Revenue</h4>
+        <p>If government can't see the land, it can't tax it. Billions in stamp duty and property rates go uncollected because most transactions happen outside the formal system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="section dark-section">
+  <div class="container">
+    <div class="section-label">The Solution</div>
+    <h2>One platform. From LC village<br/>to national ministry.</h2>
+    <p class="section-sub">ArcLand connects every layer of Uganda's land system — from the LC1 office at village level all the way up to the Ministry of Lands dashboard — through a single digital platform.</p>
+    <div class="layers">
+      <div class="layer-item">
+        <div class="layer-num">01</div>
+        <div class="layer-content">
+          <h4>LC Officer Portal</h4>
+          <p>LC1 and LC2 officials register unregistered land using GPS on their phone. Works offline — syncs when internet is available. Brings 80% of invisible land into the system from the bottom up.</p>
+        </div>
+      </div>
+      <div class="layer-item">
+        <div class="layer-num">02</div>
+        <div class="layer-content">
+          <h4>Digital Title + QR Code</h4>
+          <p>Every registered parcel gets a unique digital title tied to the owner's National ID Number. Anyone can scan the QR to verify ownership in real time. Fake titles become impossible to pass off.</p>
+        </div>
+      </div>
+      <div class="layer-item">
+        <div class="layer-num">03</div>
+        <div class="layer-content">
+          <h4>The Transaction Lock</h4>
+          <p>No land can change hands until four digital gates are cleared: identity verified via NIRA, tax paid via Mobile Money, protection flags checked, and dual SMS consent from both parties. This is what would have saved my grandfather's land.</p>
+        </div>
+      </div>
+      <div class="layer-item">
+        <div class="layer-num">04</div>
+        <div class="layer-content">
+          <h4>Protection Flags</h4>
+          <p>Widows, orphans, clan land, and disputed parcels receive mandatory flags that pause any transaction and trigger automatic alerts to legal authorities. The law is finally enforced at system level.</p>
+        </div>
+      </div>
+      <div class="layer-item">
+        <div class="layer-num">05</div>
+        <div class="layer-content">
+          <h4>Government Integration</h4>
+          <p>ArcLand syncs in real time with UgNLIS (Ministry of Lands), URA (tax collection), and NIRA (identity). Government gets a live map of every registered parcel, every transaction, and every shilling of tax collected.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-label">Features</div>
+    <h2>Built for Uganda.<br/>Every corner of it.</h2>
+    <div class="features-grid">
+      <div class="feat-card accent-blue">
+        <div class="feat-icon">📍</div>
+        <h4>GPS Boundary Capture</h4>
+        <p>LC officers capture land boundaries with their phone GPS. No expensive surveyor needed at registration stage.</p>
+      </div>
+      <div class="feat-card accent-green">
+        <div class="feat-icon">📶</div>
+        <h4>Offline-First</h4>
+        <p>The LC app works without internet. Data is stored securely on-device and syncs the moment connectivity is restored.</p>
+      </div>
+      <div class="feat-card accent-amber">
+        <div class="feat-icon">📱</div>
+        <h4>USSD Access</h4>
+        <p>Basic features work on any phone with zero data. Verify a title, receive alerts, or pay tax via USSD shortcode.</p>
+      </div>
+      <div class="feat-card accent-blue">
+        <div class="feat-icon">🔒</div>
+        <h4>Transaction Lock</h4>
+        <p>4-gate verification before any land transfer. Identity, tax, flags, and dual consent — all must clear.</p>
+      </div>
+      <div class="feat-card accent-green">
+        <div class="feat-icon">🛡️</div>
+        <h4>Protection Flags</h4>
+        <p>Widow, orphan, clan, and dispute flags enforced at system level. Cannot be bypassed or removed without official clearance.</p>
+      </div>
+      <div class="feat-card accent-amber">
+        <div class="feat-icon">💰</div>
+        <h4>Auto Tax Collection</h4>
+        <p>Stamp duty and property rates calculated and collected at point of transaction via MTN or Airtel Mobile Money.</p>
+      </div>
+      <div class="feat-card accent-blue">
+        <div class="feat-icon">🗺️</div>
+        <h4>Public Ownership Map</h4>
+        <p>Any citizen can verify who owns any registered parcel by GPS location. Kills the fake title market.</p>
+      </div>
+      <div class="feat-card accent-green">
+        <div class="feat-icon">📊</div>
+        <h4>Ministry Dashboard</h4>
+        <p>Real-time maps, revenue data, dispute alerts, and gender-disaggregated statistics for government planners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="section dark-section">
+  <div class="container">
+    <div class="section-label">Live Demo</div>
+    <h2>See it working. Right now.</h2>
+    <p class="section-sub">The prototype is fully functional. Click through all four user roles — LC Officer, Citizen, Transaction Lock, and Government Dashboard.</p>
+    <div class="demo-roles">
+      <a href="app.html#lc" class="demo-role-card">
+        <div class="dr-icon">🏘️</div>
+        <h4>LC Officer</h4>
+        <p>Register land, capture GPS, witness transactions</p>
+        <span class="dr-arrow">→</span>
+      </a>
+      <a href="app.html#citizen" class="demo-role-card">
+        <div class="dr-icon">👤</div>
+        <h4>Citizen</h4>
+        <p>View title, verify land, manage protection</p>
+        <span class="dr-arrow">→</span>
+      </a>
+      <a href="app.html#transaction" class="demo-role-card">
+        <div class="dr-icon">🔒</div>
+        <h4>Transaction Lock</h4>
+        <p>Walk through the 4-gate verification system</p>
+        <span class="dr-arrow">→</span>
+      </a>
+      <a href="app.html#dashboard" class="demo-role-card">
+        <div class="dr-icon">🏛️</div>
+        <h4>Gov Dashboard</h4>
+        <p>Ministry-level maps, stats, and alerts</p>
+        <span class="dr-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="section">
+  <div class="container">
+    <div class="section-label">Roadmap</div>
+    <h2>Three phases to national scale.</h2>
+    <div class="roadmap">
+      <div class="rm-item active-phase">
+        <div class="rm-phase">Phase 1</div>
+        <div class="rm-time">Now — 3 months</div>
+        <h4>Prototype</h4>
+        <p>Functional web app covering all core features. Online-first. Single district pilot.</p>
+        <span class="badge-rm green">Current</span>
+      </div>
+      <div class="rm-connector">→</div>
+      <div class="rm-item">
+        <div class="rm-phase">Phase 2</div>
+        <div class="rm-time">3 — 8 months</div>
+        <h4>Rural LC Rollout</h4>
+        <p>Offline-first PWA for LC officers. Sync architecture. SMS/USSD. Pilot across 5 districts.</p>
+        <span class="badge-rm amber">Planned</span>
+      </div>
+      <div class="rm-connector">→</div>
+      <div class="rm-item">
+        <div class="rm-phase">Phase 3</div>
+        <div class="rm-time">8 — 18 months</div>
+        <h4>National Integration</h4>
+        <p>Full UgNLIS, URA, and NIRA API integration. Public ownership map. National rollout.</p>
+        <span class="badge-rm blue">Future</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section dark-section">
+  <div class="container contact-inner">
+    <div class="section-label">Submission</div>
+    <h2>Ministry of ICT<br/>Innovators Showcase 2026</h2>
+    <p class="section-sub">ArcLand is submitted under the <strong>Land and Property Administration</strong> category. Prototype is functional and ready for live demonstration on 25 June 2026.</p>
+    <div class="contact-grid">
+      <div class="contact-item"><span class="ci-label">Category</span><span class="ci-val">Land and Property Administration</span></div>
+      <div class="contact-item"><span class="ci-label">Deadline</span><span class="ci-val">1 June 2026 · 23:59 EAT</span></div>
+      <div class="contact-item"><span class="ci-label">Showcase Date</span><span class="ci-val">25 June 2026</span></div>
+      <div class="contact-item"><span class="ci-label">Portal</span><span class="ci-val">gdr.go.ug/innovators-showcase</span></div>
+      <div class="contact-item"><span class="ci-label">Enquiries</span><span class="ci-val">innovators@ict.go.ug</span></div>
+      <div class="contact-item"><span class="ci-label">Support</span><span class="ci-val">gdr@ict.go.ug</span></div>
+    </div>
+    <a href="app.html" class="btn-hero-primary" style="display:inline-block;margin-top:32px;">Try the Live Prototype →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="nav-logo">Arc<span>Land</span></div>
+    <p>Built by a Ugandan innovator, for Uganda. © 2026 ArcLand</p>
+    <p style="margin-top:6px;font-size:12px;color:#4a5568;">Submitted to Ministry of ICT &amp; National Guidance · Government Systems Prototype Showcase</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+// smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}
+  });
+});
+// animate on scroll
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.problem-card,.feat-card,.layer-item,.rm-item,.demo-role-card').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
