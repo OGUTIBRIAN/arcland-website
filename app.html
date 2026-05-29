@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ArcLand — Live Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#080E1C;--surface:#0F1729;--card:#141F35;--border:#1E2D4A;
+  --accent:#2A7FE8;--accent2:#0FD88A;--accent3:#F59E0B;--danger:#EF4444;
+  --text:#EEF2FF;--muted:#6B7FA8;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow:hidden;}
+#shell{display:flex;flex-direction:column;height:100vh;}
+
+/* TOPBAR */
+#topbar{display:flex;align-items:center;gap:10px;padding:0 16px;height:56px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;}
+.t-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--accent);}
+.t-logo span{color:var(--accent2);}
+.t-tag{font-size:11px;color:var(--muted);}
+.t-home{margin-left:auto;background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.t-home:hover{border-color:var(--accent);color:var(--accent);}
+.t-back{background:none;border:none;color:var(--accent2);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;display:none;}
+
+#content{flex:1;overflow-y:auto;overflow-x:hidden;}
+
+/* HOME */
+#home{padding:24px 16px;}
+.home-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.home-title .g{background:linear-gradient(135deg,var(--accent2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.home-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.5;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.role-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:20px 14px;cursor:pointer;transition:all .2s;text-align:center;}
+.role-card:hover,.role-card:active{border-color:var(--accent2);transform:scale(.98);}
+.rc-icon{font-size:30px;margin-bottom:8px;}
+.rc-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px;}
+.rc-sub{font-size:11px;color:var(--muted);line-height:1.3;}
+.ministry-strip{background:linear-gradient(135deg,rgba(42,127,232,.08),rgba(15,216,138,.06));border:1px solid rgba(15,216,138,.2);border-radius:12px;padding:14px;text-align:center;font-size:12px;color:var(--muted);}
+.ministry-strip strong{color:var(--accent2);}
+
+/* SCREENS */
+.screen{display:none;padding:16px;}
+.screen.active{display:block;}
+.s-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px;}
+.s-sub{font-size:12px;color:var(--muted);margin-bottom:18px;}
+
+/* TABS */
+.tabs{display:flex;background:var(--card);border-radius:10px;padding:3px;gap:3px;margin-bottom:16px;}
+.tab{flex:1;padding:8px;border:none;background:none;color:var(--muted);font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.tab.on{background:var(--accent);color:#fff;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:12px;}
+.c-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;}
+.card h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:3px;}
+.card p{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* FORM */
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.field input:focus,.field select:focus{border-color:var(--accent);}
+.field select option{background:var(--surface);}
+
+/* BUTTONS */
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:8px;transition:all .2s;}
+.btn-g{background:var(--accent2);color:#080E1C;}
+.btn-b{background:var(--accent);color:#fff;}
+.btn-a{background:var(--accent3);color:#080E1C;}
+.btn-o{background:none;border:1.5px solid var(--border);color:var(--text);}
+.btn-sm{padding:7px 13px;font-size:12px;width:auto;margin:0;}
+
+/* BADGE */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.b-g{background:rgba(15,216,138,.15);color:var(--accent2);}
+.b-a{background:rgba(245,158,11,.15);color:var(--accent3);}
+.b-b{background:rgba(42,127,232,.15);color:var(--accent);}
+.b-r{background:rgba(239,68,68,.15);color:var(--danger);}
+
+/* MAP */
+.map-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+
+/* GPS CARD */
+.gps-card{background:rgba(15,216,138,.06);border:1px solid rgba(15,216,138,.2);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.gps-info h5{font-size:13px;font-weight:600;color:var(--accent2);margin-bottom:1px;}
+.gps-info p{font-size:11px;color:var(--muted);}
+
+/* TITLE CARD */
+.title-card{background:linear-gradient(135deg,#0a1a36,#141F35);border:1.5px solid var(--accent);border-radius:16px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden;}
+.title-card::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(42,127,232,.2),transparent);border-radius:50%;}
+.title-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--accent2);margin-bottom:4px;}
+.td{font-size:11px;color:var(--muted);margin-bottom:2px;}
+.td strong{color:var(--text);}
+.badges-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+
+/* LOCK STEPS */
+.lock-step{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:11px;margin-bottom:10px;border:1px solid var(--border);transition:all .3s;}
+.lock-step.done{border-color:rgba(15,216,138,.35);background:rgba(15,216,138,.04);}
+.lock-step.fail{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.04);}
+.ls-icon{font-size:20px;flex-shrink:0;}
+.ls-info{flex:1;}
+.ls-info h5{font-size:13px;font-weight:600;margin-bottom:2px;}
+.ls-info p{font-size:11px;color:var(--muted);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.s-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:2px;}
+.s-lbl{font-size:10px;color:var(--muted);}
+
+/* ALERTS */
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-bottom:8px;border-left:3px solid;}
+.alert.r{background:rgba(239,68,68,.06);border-color:var(--danger);}
+.alert.a{background:rgba(245,158,11,.06);border-color:var(--accent3);}
+.alert.g{background:rgba(15,216,138,.06);border-color:var(--accent2);}
+.alert-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.alert h6{font-size:12px;font-weight:600;margin-bottom:1px;}
+.alert p{font-size:11px;color:var(--muted);}
+
+/* PROGRESS */
+.prog{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px;}
+.prog-fill{height:100%;background:var(--accent2);border-radius:3px;transition:width .4s;}
+
+/* FLAG OPTIONS */
+.flag-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:border .2s;}
+.flag-opt:hover{border-color:var(--accent);}
+.flag-opt input{accent-color:var(--accent2);width:15px;height:15px;flex-shrink:0;margin-top:2px;}
+.flag-opt .fi{font-size:18px;flex-shrink:0;}
+.flag-opt h5{font-size:13px;font-weight:600;margin-bottom:2px;}
+.flag-opt .fp{font-size:11px;color:var(--muted);}
+
+/* TOAST */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent2);color:#080E1C;padding:10px 20px;border-radius:30px;font-weight:700;font-size:13px;transition:transform .3s;z-index:999;pointer-events:none;white-space:nowrap;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="topbar">
+    <div class="t-logo">Arc<span>Land</span></div>
+    <div class="t-tag">Uganda Digital Land Registry · Prototype</div>
+    <button class="t-home" onclick="goHome()">🏠 Home</button>
+    <button class="t-back" id="back-btn" onclick="goBack()">← Back</button>
+  </div>
+  <div id="content">
+
+    <!-- HOME -->
+    <div id="home">
+      <div style="padding:24px 16px;">
+        <div class="home-title">Protect Your Land.<br/><span class="g">The Digital Way.</span></div>
+        <div class="home-sub">Select your role to explore the ArcLand prototype — Uganda's digital land registry system.</div>
+        <div class="role-grid">
+          <div class="role-card" onclick="go('lc')">
+            <div class="rc-icon">🏘️</div>
+            <div class="rc-title">LC Officer</div>
+            <div class="rc-sub">Register land, GPS capture, witness transactions</div>
+          </div>
+          <div class="role-card" onclick="go('citizen')">
+            <div class="rc-icon">👤</div>
+            <div class="rc-title">Citizen</div>
+            <div class="rc-sub">View title, verify land, protection flags</div>
+          </div>
+          <div class="role-card" onclick="go('transaction')">
+            <div class="rc-icon">🔒</div>
+            <div class="rc-title">Transaction Lock</div>
+            <div class="rc-sub">4-gate fraud prevention system</div>
+          </div>
+          <div class="role-card" onclick="go('dashboard')">
+            <div class="rc-icon">🏛️</div>
+            <div class="rc-title">Gov Dashboard</div>
+            <div class="rc-sub">Ministry maps, tax revenue, alerts</div>
+          </div>
+        </div>
+        <div class="ministry-strip">
+          <strong>Ministry of ICT — Innovators Showcase 2026</strong><br/>
+          Category: Land &amp; Property Administration
+        </div>
+        <div style="margin-top:14px;text-align:center;">
+          <a href="index.html" style="font-size:13px;color:var(--muted);">← Back to main site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LC SCREEN -->
+    <div class="screen" id="screen-lc">
+      <div class="s-title">LC Officer Portal</div>
+      <div class="s-sub">Buikwe Sub-County · LC1 Ssekamatte John</div>
+      <div class="tabs">
+        <button class="tab on" onclick="lcTab(this,'reg')">Register</button>
+        <button class="tab" onclick="lcTab(this,'parcels')">Parcels</button>
+        <button class="tab" onclick="lcTab(this,'disputes')">Disputes</button>
+      </div>
+
+      <div id="lc-reg">
+        <div class="map-box">
+          <svg width="100%" viewBox="0 0 380 140">
+            <rect width="380" height="140" fill="#080E1C"/>
+            <line x1="0" y1="35" x2="380" y2="35" stroke="#1E2D4A" stroke-width="1"/>
+            <line x1="0" y1="70" x2="380" y2="70" stroke="#1E2D4A" stroke-width="1"/>
+            <line x1="0" y1="105" x2="380" y2="105" stroke="#1E2D4A" stroke-width="1"/>
+            <line x1="76" y1="0" x2="76" y2="140" stroke="#1E2D4A" stroke-width="1"/>
+            <line x1="152" y1="0" x2="152" y2="140" stroke="#1E2D4A" stroke-width="1"/>
+            <line x1="228" y1="0" x2="228" y2="140" stroke="#1E2D4A" stroke-width="1"/>
+            <line x1="304" y1="0" x2="304" y2="140" stroke="#1E2D4A" stroke-width="1"/>
+            <polygon points="90,20 170,16 178,65 98,70" fill="rgba(42,127,232,.15)" stroke="#2A7FE8" stroke-width="1.5"/>
+            <polygon points="188,22 270,26 265,74 192,72" fill="rgba(15,216,138,.12)" stroke="#0FD88A" stroke-width="1.5"/>
+            <polygon points="88,82 182,80 178,118 92,122" fill="rgba(245,158,11,.08)" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="114" y="47" fill="#2A7FE8" font-size="9" font-family="DM Sans">LND-001</text>
+            <text x="212" y="50" fill="#0FD88A" font-size="9" font-family="DM Sans">LND-002</text>
+            <text x="108" y="104" fill="#F59E0B" font-size="9" font-family="DM Sans">UNREGISTERED</text>
+            <circle cx="138" cy="100" r="5" fill="#2A7FE8"/>
+            <circle cx="138" cy="100" r="9" fill="none" stroke="#2A7FE8" stroke-width="1.5" opacity=".5"/>
+            <text x="150" y="104" fill="#6B7FA8" font-size="9">Your GPS</text>
+            <text x="4" y="135" fill="#6B7FA8" font-size="9">Buikwe S/C · OpenStreetMap</text>
+          </svg>
+        </div>
+        <div class="gps-card">
+          <span style="font-size:22px;">📍</span>
+          <div class="gps-info">
+            <h5>0.3472° N, 32.9081° E</h5>
+            <p>Accuracy: ±4m · Buikwe, Central Uganda</p>
+          </div>
+          <span class="badge b-g" style="margin-left:auto;">LIVE</span>
+        </div>
+        <div class="field"><label>Owner Full Name</label><input placeholder="e.g. Nakato Grace Namukasa" id="lc-name"/></div>
+        <div class="field"><label>National ID Number (NIN)</label><input placeholder="e.g. CM9200001XNMJ" id="lc-nin"/></div>
+        <div class="field"><label>Land Type</label>
+          <select id="lc-type">
+            <option value="">Select tenure type...</option>
+            <option>Customary / Kibanja</option>
+            <option>Freehold</option>
+            <option>Mailo</option>
+            <option>Leasehold</option>
+          </select>
+        </div>
+        <div class="field"><label>Estimated Size</label><input placeholder="e.g. 2.5 acres" id="lc-size"/></div>
+        <div class="field"><label>Protection Flag (optional)</label>
+          <select id="lc-flag">
+            <option value="">None</option>
+            <option>Widow-owned</option>
+            <option>Orphan / Minor-owned</option>
+            <option>Clan Land</option>
+            <option>Under Dispute</option>
+          </select>
+        </div>
+        <button class="btn btn-g" onclick="lcRegister()">📝 Register Parcel &amp; Generate Title</button>
+      </div>
+
+      <div id="lc-parcels" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div><div class="c-label">Parcel ID: LND-001</div><h4>Nakato Grace Namukasa</h4><p>Customary · 2.5 acres · 0.3471°N 32.9081°E</p></div>
+            <span class="badge b-g">TITLED</span>
+          </div>
+          <div class="prog"><div class="prog-fill" style="width:100%"></div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div><div class="c-label">Parcel ID: LND-002</div><h4>Ssebuliba Moses</h4><p>Freehold · 1.2 acres · 0.3468°N 32.9094°E</p></div>
+            <span class="badge b-g">TITLED</span>
+          </div>
+          <div class="prog"><div class="prog-fill" style="width:100%"></div></div>
+        </div>
+        <div class="card" style="border-color:rgba(245,158,11,.3)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div><div class="c-label">Parcel ID: LND-003 (pending sync)</div><h4>Kyambadde Robert</h4><p>Customary · 3.0 acres · offline data</p></div>
+            <span class="badge b-a">OFFLINE</span>
+          </div>
+          <div class="prog"><div class="prog-fill" style="width:60%;background:var(--accent3)"></div></div>
+          <p style="font-size:11px;color:var(--muted);margin-top:6px;">📶 Will sync when internet restored</p>
+        </div>
+      </div>
+
+      <div id="lc-disputes" style="display:none">
+        <div class="alert r"><div class="alert-icon">⚠️</div><div><h6>LND-007 — Boundary Dispute</h6><p>Namubiru vs Katumba. Filed 12 May 2026. Escalated to District Land Tribunal.</p></div></div>
+        <div class="alert a"><div class="alert-icon">🔒</div><div><h6>LND-004 — Transaction Blocked</h6><p>Widow flag active. FIDA Uganda notified. Awaiting guardian approval.</p></div></div>
+        <button class="btn btn-o" onclick="toast('Dispute report sent to District Land Officer ✓')">📤 Report to District Officer</button>
+      </div>
+    </div>
+
+    <!-- CITIZEN SCREEN -->
+    <div class="screen" id="screen-citizen">
+      <div class="s-title">My Land</div>
+      <div class="s-sub">Nakato Grace · NIN: CM9200001XNMJ</div>
+      <div class="title-card">
+        <div style="float:right;width:52px;height:52px;background:white;border-radius:7px;padding:4px;">
+          <svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" fill="white"/>
+          <rect x="4" y="4" width="13" height="13" fill="#000"/><rect x="6" y="6" width="9" height="9" fill="white"/><rect x="8" y="8" width="5" height="5" fill="#000"/>
+          <rect x="27" y="4" width="13" height="13" fill="#000"/><rect x="29" y="6" width="9" height="9" fill="white"/><rect x="31" y="8" width="5" height="5" fill="#000"/>
+          <rect x="4" y="27" width="13" height="13" fill="#000"/><rect x="6" y="29" width="9" height="9" fill="white"/><rect x="8" y="31" width="5" height="5" fill="#000"/>
+          <rect x="27" y="24" width="3" height="3" fill="#000"/><rect x="32" y="24" width="3" height="3" fill="#000"/><rect x="37" y="24" width="3" height="3" fill="#000"/>
+          <rect x="27" y="29" width="3" height="3" fill="#000"/><rect x="34" y="29" width="6" height="3" fill="#000"/>
+          <rect x="27" y="34" width="3" height="6" fill="#000"/><rect x="32" y="36" width="3" height="4" fill="#000"/><rect x="37" y="34" width="3" height="6" fill="#000"/>
+          </svg>
+        </div>
+        <h3>DIGITAL LAND TITLE</h3>
+        <div class="td"><strong>LND-001-2026-BUK</strong></div>
+        <div class="td">Owner: <strong>Nakato Grace Namukasa</strong></div>
+        <div class="td">Type: <strong>Customary (Kibanja)</strong></div>
+        <div class="td">Size: <strong>2.5 acres</strong></div>
+        <div class="td">Location: <strong>Buikwe S/C, Buikwe District</strong></div>
+        <div class="td">GPS: <strong>0.3471°N, 32.9081°E</strong></div>
+        <div class="badges-row">
+          <span class="badge b-g">✓ REGISTERED</span>
+          <span class="badge b-a">🛡 WIDOW PROTECTED</span>
+          <span class="badge b-b">✓ TAX CURRENT</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-label">Protection Status</div>
+        <div class="alert g" style="border-radius:8px;margin-bottom:0;">
+          <div class="alert-icon">🛡️</div>
+          <div><h6>Widow Flag — ACTIVE</h6><p>Any transaction requires FIDA Uganda + District Land Officer approval. SMS alert sent for any attempt.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-label">Tax Record</div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;"><span>2026 Property Rate</span><span class="badge b-g">PAID</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;"><span>2025 Property Rate</span><span class="badge b-g">PAID</span></div>
+      </div>
+      <button class="btn btn-o" onclick="go('flags')">🛡 Manage Protection Flags</button>
+      <button class="btn btn-b" onclick="toast('Title QR code shared via SMS to +256-XXX-XXXXX ✓')">📲 Share Title / Verify Ownership</button>
+    </div>
+
+    <!-- FLAGS SCREEN -->
+    <div class="screen" id="screen-flags">
+      <div class="s-title">Protection Flags</div>
+      <div class="s-sub">Parcel LND-001 — Nakato Grace</div>
+      <div class="card" style="background:rgba(239,68,68,.05);border-color:rgba(239,68,68,.2);margin-bottom:16px;">
+        <p style="font-size:12px;color:var(--muted);">⚠️ Flags cannot be removed by you alone — a District Land Officer must clear them. This protects you from pressure.</p>
+      </div>
+      <div class="flag-opt" onclick="toggleFlag(this)">
+        <input type="checkbox" checked/>
+        <div class="fi">👩</div>
+        <div><h5>Widow Protection</h5><div class="fp">Blocks transfer without FIDA + DLO approval. Currently ACTIVE.</div></div>
+      </div>
+      <div class="flag-opt" onclick="toggleFlag(this)">
+        <input type="checkbox"/>
+        <div class="fi">👶</div>
+        <div><h5>Minor / Orphan</h5><div class="fp">Requires court-appointed guardian digital signature.</div></div>
+      </div>
+      <div class="flag-opt" onclick="toggleFlag(this)">
+        <input type="checkbox"/>
+        <div class="fi">👨‍👩‍👧‍👦</div>
+        <div><h5>Clan Land</h5><div class="fp">Requires 3 registered clan elders to digitally confirm.</div></div>
+      </div>
+      <div class="flag-opt" onclick="toggleFlag(this)">
+        <input type="checkbox"/>
+        <div class="fi">⚖️</div>
+        <div><h5>Under Dispute</h5><div class="fp">Full lock until tribunal resolves the dispute.</div></div>
+      </div>
+      <button class="btn btn-g" style="margin-top:8px;" onclick="toast('Protection flags saved. District Land Officer notified ✓')">Save Flags</button>
+    </div>
+
+    <!-- TRANSACTION SCREEN -->
+    <div class="screen" id="screen-transaction">
+      <div class="s-title">Transaction Lock</div>
+      <div class="s-sub">4-gate fraud prevention — all must clear</div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="c-label">Parcel Being Sold</div>
+        <h4>LND-002 — Ssebuliba Moses</h4>
+        <p>Freehold · 1.2 acres · Buikwe S/C</p>
+        <p style="margin-top:4px;">Buyer: <strong style="color:var(--text)">Opio David (NIN: CM8800047YNR)</strong></p>
+      </div>
+      <div id="ls1" class="lock-step">
+        <div class="ls-icon">🪪</div>
+        <div class="ls-info"><h5>Step 1: Identity Verification</h5><p>Verify seller NIN against NIRA database</p></div>
+        <button class="btn btn-sm btn-b" onclick="lockStep(1)">Verify</button>
+      </div>
+      <div id="ls2" class="lock-step">
+        <div class="ls-icon">💰</div>
+        <div class="ls-info"><h5>Step 2: Tax Clearance</h5><p>Pay stamp duty + property rates · UGX 240,000</p></div>
+        <button class="btn btn-sm btn-a" onclick="lockStep(2)" id="s2b" disabled style="opacity:.4">Pay</button>
+      </div>
+      <div id="ls3" class="lock-step">
+        <div class="ls-icon">🛡️</div>
+        <div class="ls-info"><h5>Step 3: Protection Check</h5><p>Check for active flags on this parcel</p></div>
+        <button class="btn btn-sm btn-o" onclick="lockStep(3)" id="s3b" disabled style="opacity:.4">Check</button>
+      </div>
+      <div id="ls4" class="lock-step">
+        <div class="ls-icon">📱</div>
+        <div class="ls-info"><h5>Step 4: Dual SMS Consent</h5><p>Both parties confirm via registered phones</p></div>
+        <button class="btn btn-sm btn-o" onclick="lockStep(4)" id="s4b" disabled style="opacity:.4">Send SMS</button>
+      </div>
+      <div id="tx-complete" style="display:none;margin-top:12px;">
+        <div class="alert g" style="border-radius:10px;margin-bottom:10px;">
+          <div class="alert-icon">🎉</div>
+          <div><h6>All 4 gates cleared!</h6><p>Transaction verified. New title ready for Opio David.</p></div>
+        </div>
+        <button class="btn btn-g" onclick="go('success')">🔓 Complete Transfer &amp; Issue Title</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="screen" id="screen-dashboard">
+      <div class="s-title">Ministry Dashboard</div>
+      <div class="s-sub">Buikwe District · Live · Updated 10 min ago</div>
+      <div class="stats">
+        <div class="stat"><div class="s-num" style="color:var(--accent2)">1,247</div><div class="s-lbl">Registered Parcels</div></div>
+        <div class="stat"><div class="s-num" style="color:var(--accent3)">38M</div><div class="s-lbl">UGX Tax Collected</div></div>
+        <div class="stat"><div class="s-num" style="color:var(--accent)">342</div><div class="s-lbl">Pending Registration</div></div>
+        <div class="stat"><div class="s-num" style="color:var(--danger)">14</div><div class="s-lbl">Active Disputes</div></div>
+      </div>
+      <div class="card">
+        <div class="c-label" style="margin-bottom:10px;">Land Coverage by Sub-County</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Njeru S/C</span><span style="color:var(--accent2)">78%</span></div><div class="prog"><div class="prog-fill" style="width:78%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Wakisi S/C</span><span style="color:var(--accent3)">45%</span></div><div class="prog"><div class="prog-fill" style="width:45%;background:var(--accent3)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Buikwe S/C</span><span style="color:var(--accent3)">31%</span></div><div class="prog"><div class="prog-fill" style="width:31%;background:var(--accent3)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>Kawolo S/C</span><span style="color:var(--danger)">12%</span></div><div class="prog"><div class="prog-fill" style="width:12%;background:var(--danger)"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="c-label" style="margin-bottom:8px;">Gender — Registered Owners</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="flex:1;height:12px;background:var(--border);border-radius:6px;overflow:hidden;display:flex;">
+            <div style="width:38%;background:var(--accent2);"></div>
+            <div style="width:62%;background:var(--accent);"></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);flex-shrink:0;"><span style="color:var(--accent2)">■</span> 38% W &nbsp;<span style="color:var(--accent)">■</span> 62% M</div>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:7px;">🎯 Target: 50% women by 2028 (NDP IV)</p>
+      </div>
+      <div class="c-label" style="margin-bottom:8px;">Alerts</div>
+      <div class="alert r"><div class="alert-icon">🚨</div><div><h6>Fraud Blocked — LND-089</h6><p>NIN mismatch + no SMS consent. Flagged to Police.</p></div></div>
+      <div class="alert a"><div class="alert-icon">🛡️</div><div><h6>Widow Flag Triggered — LND-004</h6><p>Transfer attempt paused. FIDA Uganda notified.</p></div></div>
+      <div class="alert g"><div class="alert-icon">💰</div><div><h6>Tax Collected — LND-012</h6><p>UGX 380,000 stamp duty via MTN MoMo.</p></div></div>
+      <div class="alert g"><div class="alert-icon">📍</div><div><h6>42 Parcels Synced — Kawolo S/C</h6><p>LC offline data uploaded at sub-county office.</p></div></div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="screen" id="screen-success">
+      <div style="text-align:center;padding:40px 16px;">
+        <div style="font-size:60px;margin-bottom:14px;">🎉</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:20px;color:var(--accent2);margin-bottom:8px;">Transfer Complete!</h2>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:20px;line-height:1.6;">LND-002 transferred to Opio David. New digital title generated and synced to UgNLIS national registry.</p>
+        <div class="card" style="text-align:left;">
+          <div class="c-label">New Title Issued</div>
+          <h4>LND-002-2026-BUK-v2</h4>
+          <p>Owner: Opio David · Freehold · 1.2 acres</p>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <span class="badge b-g">✓ UgNLIS Synced</span>
+            <span class="badge b-g">✓ URA Tax Paid</span>
+            <span class="badge b-g">✓ NIRA Verified</span>
+          </div>
+        </div>
+        <button class="btn btn-b" onclick="goHome()">Back to Home</button>
+      </div>
+    </div>
+
+    <!-- REGISTERED SUCCESS -->
+    <div class="screen" id="screen-registered">
+      <div style="text-align:center;padding:40px 16px;">
+        <div style="font-size:60px;margin-bottom:14px;">📋</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:20px;color:var(--accent2);margin-bottom:8px;">Parcel Registered!</h2>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">Digital title generated. Owner receives SMS confirmation.</p>
+        <div class="card" style="text-align:left;">
+          <div class="c-label">New Parcel</div>
+          <h4 id="np-id">LND-XXX-2026-BUK</h4>
+          <p id="np-owner">Loading...</p>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+            <span class="badge b-g">✓ GPS Captured</span>
+            <span class="badge b-g">✓ NIN Verified</span>
+            <span class="badge b-b">✓ Title Issued</span>
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="go('lc')">Register Another Parcel</button>
+        <button class="btn btn-o" onclick="goHome()">Back to Home</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+let hist=[];
+let done=[false,false,false,false];
+
+function go(id){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.getElementById('back-btn').style.display='block';
+  hist.push(id);
+  document.getElementById('content').scrollTop=0;
+}
+
+function goHome(){
+  document.getElementById('home').style.display='block';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('back-btn').style.display='none';
+  hist=[];
+  done=[false,false,false,false];
+}
+
+function goBack(){
+  if(hist.length<=1){goHome();return;}
+  hist.pop();
+  const prev=hist[hist.length-1];
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+prev).classList.add('active');
+}
+
+function lcTab(el,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  ['lc-reg','lc-parcels','lc-disputes'].forEach(d=>{
+    const e=document.getElementById(d);
+    if(e)e.style.display='none';
+  });
+  document.getElementById('lc-'+id).style.display='block';
+}
+
+function lcRegister(){
+  const n=document.getElementById('lc-name').value.trim();
+  const nin=document.getElementById('lc-nin').value.trim();
+  const t=document.getElementById('lc-type').value;
+  const s=document.getElementById('lc-size').value.trim();
+  if(!n||!nin||!t||!s){toast('Please fill in all fields');return;}
+  const id='LND-'+(Math.floor(Math.random()*900)+100)+'-2026-BUK';
+  document.getElementById('np-id').textContent=id;
+  document.getElementById('np-owner').textContent=n+' · '+t+' · '+s;
+  go('registered');
+}
+
+function lockStep(n){
+  const msgs=[
+    '✓ NIN verified against NIRA — identity confirmed',
+    '✓ UGX 240,000 paid via MTN MoMo — tax cleared',
+    '✓ No blocking flags on this parcel',
+    '✓ Both parties confirmed via SMS'
+  ];
+  const el=document.getElementById('ls'+n);
+  el.className='lock-step done';
+  el.querySelector('.ls-info p').textContent=msgs[n-1];
+  el.querySelector('button').style.display='none';
+  done[n-1]=true;
+  if(n<4){
+    const nb=document.getElementById('s'+(n+1)+'b');
+    if(nb){nb.disabled=false;nb.style.opacity='1';}
+  }
+  if(n===4&&done.every(Boolean)){
+    document.getElementById('tx-complete').style.display='block';
+  }
+  toast(msgs[n-1]);
+}
+
+function toggleFlag(el){
+  const cb=el.querySelector('input');
+  if(cb.disabled)return;
+  cb.checked=!cb.checked;
+  toast(cb.checked?'Flag added — DLO notified':'Flag removal requested — DLO must confirm');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// handle hash links from landing page
+const h=location.hash.replace('#','');
+if(['lc','citizen','transaction','dashboard'].includes(h)){go(h);}
+</script>
+</body>
+</html>
